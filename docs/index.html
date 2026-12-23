@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Unbounded 3D spatial memory, exact live editing, and autonomous physical evolution — decoupled from pixels.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mengmaor.github.io/VoxWM/">
+  <meta property="og:title" content="VoxWM: A Self-Evolving Voxel World Model">
+  <meta property="og:description" content="Unbounded explicit 3D memory, 100% live structural editing, and autonomous off-screen physical evolution — decoupled from pixels.">
+  <meta property="og:image" content="https://mengmaor.github.io/VoxWM/media/social_card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VoxWM: A Self-Evolving Voxel World Model">
+  <meta name="twitter:description" content="Unbounded explicit 3D memory, 100% live structural editing, and autonomous off-screen physical evolution — decoupled from pixels.">
+  <meta name="twitter:image" content="https://mengmaor.github.io/VoxWM/media/social_card.jpg">
+  <title>VoxWM: A Self-Evolving Voxel World Model</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/pixelify-sans.woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/voxel3d.css">
+  <link rel="stylesheet" href="css/comparison.css">
+  <link rel="stylesheet" href="css/architecture.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-pdf" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M5 1h8v6a2 2 0 0 0 2 2h6v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm10 0 6 6h-6Z"/>
+    <path stroke="var(--pill-fill)" stroke-width="1.25" d="M7 20c2.8-.2 6.4-12.9 3.4-11.6-2.1 1 4.4 10.3 7.2 8.3 1.7-2-5.1-2.4-9.4.4C6 18.5 5.8 20 7 20Z"/>
+  </symbol>
+  <symbol id="i-preprint" viewBox="0 0 24 24">
+    <path stroke-width="1.1" d="M4 2.6c-.8-1 0-1.8.9-.9L20 19.9c.9 1.2.1 2-.9 1L4 2.6Zm7.8 7 6.1-6.4c1.7-1.6 2.9.1 1.5 1.7l-6 6.8"/>
+    <path stroke="none" fill="currentColor" d="M4 1.3 13 12l-1.6 2L3.1 3c-.9-1.1-.2-2.2.9-1.7Zm6.1 10.1 2.7 3-5.6 6.7c-1.7 1.9-4.5-.3-2.8-2.3Z"/>
+  </symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+  <symbol id="i-arxiv" viewBox="0 0 24 24"><path d="M5 3l14 18M8 22 19 5M4 6l7 9" stroke-width="2.4"/><path d="M13 11 8 4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1C5.9 1 1 6 1 12.1c0 5 3.1 9.1 7.5 10.5.6.1.8-.3.8-.6v-2c-3.1.7-3.7-1.3-3.7-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0C17 5.2 18 5.5 18 5.5c.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.7 5.2-5.2 5.5.4.4.8 1.1.8 2.1V22c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 1Z"/></symbol>
+  <symbol id="i-hf" viewBox="0 0 32 32" stroke="none">
+    <circle cx="16" cy="14.2" r="12.4" fill="#ffcf48" stroke="#f4ad21" stroke-width="1.1"/>
+    <path fill="#402f27" d="M9 12q2-5 5 0c-2-1-3-1-5 0m9 0q3-5 5 0c-2-1-3-1-5 0M10.6 15Q16 17 21.4 15C20.3 22.9 11.7 22.9 10.6 15Z"/>
+    <path fill="#fb7676" d="M13 19.6q3-2.8 6 0-3 2.7-6 0"/>
+    <g fill="#ffa74e"><circle cx="8.5" cy="14.6" r="1.65"/><circle cx="23.5" cy="14.6" r="1.65"/></g>
+    <g stroke="#d89226" stroke-width="1.1" fill="#ffda64">
+      <path id="hf-hand" d="M12 29c-4-.6-7.7-3.7-10.6-6.6-1.1-1.2.2-2.7 1.5-1.8l2.6 1.7-3.2-3.8c-.9-1.2.6-2.4 1.6-1.4l3.5 3.4-1.9-3.1c-.7-1.4 1-2.2 2-1l3.5 5.2-.1-1.6c0-1.7 1.9-1.8 2.3-.3l1.8 5.4c.7 2.1-.7 4.1-3 3.9Z"/>
+      <use href="#hf-hand" transform="translate(32 0) scale(-1 1)"/>
+    </g>
+  </symbol>
+  <symbol id="i-email" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 5l10 9L22 5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3v18l15-9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" stroke-linecap="square"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+</svg>
+<div id="progress"></div>
+<nav class="navbar" aria-label="Main">
+  <a class="brand" href="#top"><img width="24" height="26" src="mark.svg" alt="">VoxWM</a>
+  <div id="navlinks">
+    <a href="#showcase">Flagship</a>
+    <a href="#voxel-explorer">3D Explorer</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#method">How It Works</a>
+    <a href="#results">Results</a>
+  </div>
+  <a class="btn primary paper" data-link="paper" target="_blank" rel="noopener">Paper <span>↗</span></a>
+  <button class="menu" aria-label="Sections" aria-controls="navlinks" aria-expanded="false"><i></i><i></i></button>
+</nav>
+<main>
+<header id="top">
+  <div class="mosaic" aria-hidden="true"></div>
+  <div class="hero-text">
+    <div class="eyebrow glass"><i class="live"></i><span data-arxiv>PREPRINT 2026</span> · TSINGHUA UNIVERSITY</div>
+    <h1>VoxWM</h1>
+    <div class="subtitle">A Self-Evolving Voxel World Model</div>
+    <div class="authors">
+      <div>Xingjian Tian <b>·</b> Zhehan Tan <b>·</b> Hongyi Chen</div>
+      <div>Guohuan Xie <b>·</b> Haoqin Zhang <b>·</b> Xinhao Huang</div>
+    </div>
+    <div class="actions">
+      <a class="btn explore" href="#voxel-explorer"><img width="18" height="19" src="mark.svg" alt="">Explore</a>
+      <a class="btn" data-link="paper" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-pdf"/></svg>Paper</a>
+      <a class="btn" data-link="arxiv" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-preprint"/></svg>arXiv</a>
+      <a class="btn" data-link="github" aria-disabled="true"><svg aria-hidden="true" class="icon"><use href="#i-code"/></svg>GitHub <small>· Soon</small></a>
+      <a class="btn" data-link="hf" aria-disabled="true"><svg aria-hidden="true" class="icon"><use href="#i-hf"/></svg>Models <small>· Soon</small></a>
+    </div>
+  </div>
+</header>
+
+
+<section id="showcase" class="chapter">
+  <header class="intro reveal">
+    <span class="kicker">01 · FLAGSHIP ROLLOUT</span>
+    <h2>From an empty map to a living 132-chunk world.</h2>
+    <p>Follow a 30-second journey through new terrain and back to the archway, replayed at double speed.</p>
+  </header>
+  <div class="halo">
+    <div class="screen-player" id="teaser" data-mode="0">
+      <div class="screen-head">
+        <div class="reel-info glass"><i class="live"></i>LIVE ROLLOUT</div>
+        <div class="telemetric" role="group" aria-label="World state">
+          <span>Chunks <b>27</b></span>
+          <span>Edits <b>0/67</b></span>
+          <span>Water <b>0</b></span>
+          <span>Lava <b>0</b></span>
+        </div>
+        <div class="segmented tabs" role="group" aria-label="Rollout view">
+          <button aria-pressed="true" data-file="teaser_voxel_clean">World Evolution</button>
+          <button aria-pressed="false" data-file="teaser_pool_closeup">Fluid Close-Up</button>
+        </div>
+      </div>
+      <div class="teaser-film">
+        <video data-src="media/teaser_voxel_clean.mp4" muted loop playsinline preload="none" aria-label="World Evolution"></video>
+      </div>
+      <div class="legend">
+        <span>Landmark</span><span>Water</span><span>Lava</span><span>Path</span>
+      </div>
+      <div class="transport">
+        <button class="screen-play" aria-label="Play rollout"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg></button>
+        <input type="range" min="0" max="15" step="0.01" value="0" aria-label="Rollout playback seconds">
+        <output>00:00 / 00:15</output>
+        <button class="fullscreen" aria-label="Enter fullscreen"><svg aria-hidden="true" class="icon"><use href="#i-full"/></svg></button>
+      </div>
+      <div class="milestones segmented" role="group" aria-label="Jump to rollout chapter">
+        <button aria-pressed="true" data-seek="0"><span><b>01</b> Genesis</span></button>
+        <button aria-pressed="false" data-seek="2.46"><span><b>02</b> Build &amp; Dig</span></button>
+        <button aria-pressed="false" data-seek="3.12"><span><b>03</b> Inject Fluids</span></button>
+        <button aria-pressed="false" data-seek="10.62"><span><b>04</b> Expand</span></button>
+        <button aria-pressed="false" data-seek="14.5"><span><b>05</b> Return</span></button>
+      </div>
+    </div>
+  </div>
+  <p class="caption">Water and lava start three blocks apart at frame 150. All 570 subsequent frames evolve without further edits.</p>
+</section>
+
+<section id="voxel-explorer" class="chapter">
+  <header class="intro reveal">
+    <h2>3D Voxel Explorer</h2>
+  </header>
+  <div id="explorer" class="halo"></div>
+</section>
+
+<section id="capabilities" class="chapter">
+  <header class="intro reveal">
+    <span class="kicker">03 · VOXEL CAPABILITIES</span>
+    <h2>Persistent 3D memory, autonomous physics, and seamless expansion.</h2>
+  </header>
+  <article id="memory">
+    <header class="subhead reveal">
+      <h3>Build a landmark that lasts.</h3>
+      <p>VoxWM retains 100% of placed blocks and excavations when the explorer returns. Coupled 3D baselines lose over 96% of placed blocks.</p>
+    </header>
+    <div class="comparison halo" data-track="memory"></div>
+  </article>
+  <article id="evolution">
+    <header class="subhead reveal">
+      <h3>Water and lava keep flowing out of sight.</h3>
+      <p>VoxEvolve updates fluids inside the active window while preserving 99.8%–99.9% of static terrain. Its cumulative change F1 is 6×–14× that of coupled 3D baselines.</p>
+    </header>
+    <div class="comparison halo" data-track="evolution"></div>
+    <figure class="evolution plate">
+      <figcaption><span class="badge">VoxEvolve</span>
+        <a href="#voxel-explorer">Explore in 3D ↑</a>
+      </figcaption>
+      <a class="zoom" href="media/fig4_voxevolve_web.png"><img loading="lazy" width="2760" height="1250" src="media/fig4_voxevolve_web.png" alt="Water, lava and water–lava transitions at step 190 across Ground Truth, VoxEvolve, PERSIST-S and PERSIST-XL"></a>
+    </figure>
+  </article>
+  <article id="expansion">
+    <header class="subhead reveal">
+      <h3>Extend the landscape across chunk boundaries.</h3>
+      <p>VoxGen draws on up to 26 neighboring chunks, reducing 3D-FID by a factor of 5–9 on the Face-9 frontier task.</p>
+    </header>
+    <div class="switcher voxgen halo">
+      <div class="segmented" role="group" aria-label="Frontier generation task">
+        <button data-figure="cap_voxgen_face9" aria-pressed="true">Frontier</button>
+        <button data-figure="cap_voxgen_random15" aria-pressed="false">Partial Completion</button>
+      </div>
+      <a class="zoom plate" href="media/cap_voxgen_face9.png" aria-label="Expand the complete six-column comparison">
+        <picture>
+          <source media="(max-width: 700px)" srcset="media/cap_voxgen_face9_mobile.webp" width="1080" height="1512">
+          <img src="media/cap_voxgen_face9.png" alt="Face-9 frontier with cross-section. Input, Ground Truth, VoxGen, Dream-Cubed, PERSIST-S, PERSIST-XL." width="2160" height="734" loading="lazy">
+        </picture>
+      </a>
+    </div>
+  </article>
+  <details class="exact optional">
+    <summary>Optional: Stateless single-frame rendering</summary>
+    <div class="plate vox2pix">
+      <h4><span class="badge">Vox2Pix</span> −62% static FID · −82% temporal ΔLPIPS · 0.000 static self-drift</h4>
+      <div class="pair">
+        <a class="zoom" href="media/vox2pix_drift_time.png"><img loading="lazy" width="1500" height="682" src="media/vox2pix_drift_time.png" alt="Zero-Drift Curve"></a>
+        <a class="zoom" href="media/vox2pix_static_hold.png"><img loading="lazy" width="1500" height="677" src="media/vox2pix_static_hold.png" alt="Static Hold, first and last observations"></a>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section id="method" class="chapter">
+  <header class="intro reveal">
+    <span class="kicker">04 · HOW IT WORKS</span>
+    <h2>One explicit 3D map. <span>Three independent neural operators.</span></h2>
+  </header>
+  <div id="architecture" class="halo"></div>
+</section>
+
+<section id="results" class="chapter">
+  <header class="intro reveal">
+    <span class="kicker">05 · KEY RESULTS</span>
+    <h2>Measured across 96 closed-loop worlds.</h2>
+    <p>All models evaluated under identical Craftium seeds with Holm–Bonferroni corrected permutation tests.</p>
+  </header>
+  <div class="pair metrics">
+    <article class="metric plate reveal">
+      <h4>Live 3D Structural Edit Retention</h4><span>Track B Place / Dig ↑</span>
+      <div class="kpi"><strong>100%</strong><small>0.999 Edit IoU vs. 0.014 / 0.019 · Dig retention also reaches 100%.</small></div>
+      <ul aria-label="Place retention">
+        <li>VoxWM<i style="--value:100%"></i><b>100.0%</b></li>
+        <li>PERSIST-XL<i style="--value:3.5%"></i><b>3.5%</b></li>
+        <li>PERSIST-S<i style="--value:0.3%"></i><b>0.3%</b></li>
+      </ul>
+    </article>
+    <article class="metric plate reveal">
+      <h4>Off-Screen 3D Physical Evolution</h4><span>Track B Dynamic IoU ↑</span>
+      <div class="kpi"><strong>3.4× – 4.4×</strong><small>0.395 DynIoU · 1.09× calibrated activity · VoxEvolve 6×–14× Cum. F1</small></div>
+      <ul aria-label="Dynamic IoU">
+        <li>VoxWM<i style="--value:98.75%"></i><b>0.395</b></li>
+        <li>PERSIST-S<i style="--value:28.75%"></i><b>0.115</b></li>
+        <li>PERSIST-XL<i style="--value:22.5%"></i><b>0.090</b></li>
+      </ul>
+    </article>
+    <article class="metric plate reveal">
+      <h4>Long-Horizon Revisit Consistency</h4><span>Track A Self-LPIPS ↓</span>
+      <div class="kpi"><strong>−76% to −81%</strong><small>0.109 Self-LPIPS · 0.00% collapse across 48 worlds</small></div>
+      <ul aria-label="Self LPIPS">
+        <li>VoxWM<i style="--value:10.9%"></i><b>0.109</b></li>
+        <li>WorldMem*<i style="--value:45.4%"></i><b>0.454</b></li>
+        <li>PERSIST-S<i style="--value:58.7%"></i><b>0.587</b></li>
+        <li>PERSIST-XL<i style="--value:67.6%"></i><b>0.676</b></li>
+        <li>Matrix-Game 2.0<i style="--value:69.8%"></i><b>0.698</b></li>
+        <li>Open-Oasis*<i style="--value:86%"></i><b>0.860</b></li>
+      </ul>
+    </article>
+    <article class="metric plate reveal">
+      <h4>Compute Efficiency</h4><span>Peak VRAM ↓</span>
+      <div class="kpi"><strong>3.80 GB</strong><small>About one ninth of the 33.4–38.1 GB used by coupled 3D baselines</small></div>
+      <ul aria-label="Peak VRAM">
+        <li>VoxWM<i style="--value:9.5%"></i><b>3.8 GB</b></li>
+        <li>Matrix-Game 2.0<i style="--value:41.25%"></i><b>16.5 GB</b></li>
+        <li>PERSIST-S<i style="--value:83.5%"></i><b>33.4 GB</b></li>
+        <li>PERSIST-XL<i style="--value:95.25%"></i><b>38.1 GB</b></li>
+      </ul>
+    </article>
+  </div>
+  <p class="disclosure">*Cross-domain zero-shot video baselines.</p>
+  <details class="exact">
+    <summary>View exact Track A &amp; Track B summary numbers</summary>
+    <div class="table-wrap plate" tabindex="0" role="region" aria-label="Benchmark summary">
+      <table aria-label="Paper Table 1">
+        <tbody>
+          <tr><th colspan="7" scope="rowgroup">Table 1a · Track A · 48 worlds · 30 s</th></tr>
+          <tr><th scope="col">Model</th><th scope="col">Self LPIPS ↓</th><th scope="col">Self PSNR / SSIM ↑</th><th scope="col">GT LPIPS / PSNR</th><th scope="col">Collapse ↓</th><th scope="col">Edge Ratio</th><th scope="col">FVD ↓</th></tr>
+          <tr><th scope="row">Open-Oasis*</th><td>0.8595</td><td>7.75 / 0.275</td><td>0.8915 / 7.16</td><td>6.01%</td><td>0.727</td><td>2228.1</td></tr>
+          <tr><th scope="row">Matrix-Game 2.0</th><td>0.6984</td><td>8.83 / 0.374</td><td>0.8107 / 6.82</td><td>5.18%</td><td>1.453</td><td>1410.4</td></tr>
+          <tr><th scope="row">WorldMem*</th><td>0.4542</td><td>11.56 / 0.642</td><td>0.6253 / 10.54</td><td><strong>0.00%</strong></td><td>0.626</td><td>1897.9</td></tr>
+          <tr><th scope="row">PERSIST-XL</th><td>0.6764</td><td>10.39 / 0.526</td><td>0.7213 / 10.27</td><td>0.92%</td><td>1.195</td><td>920.9</td></tr>
+          <tr><th scope="row">PERSIST-S</th><td>0.5870</td><td>12.92 / 0.618</td><td>0.6285 / 13.02</td><td>0.21%</td><td>1.273</td><td>783.3</td></tr>
+          <tr class="ours"><th scope="row"><strong>VoxWM (Ours)</strong></th><td><strong>0.1093</strong></td><td><strong>29.18 / 0.921</strong></td><td><strong>0.3412 / 17.49</strong></td><td><strong>0.00%</strong></td><td><strong>1.062</strong></td><td><strong>577.9</strong></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th colspan="7" scope="rowgroup">Table 1b · Track B · 48 worlds · 25 s</th></tr>
+          <tr><th scope="col">Model</th><th scope="col">Place / Dig Ret. ↑</th><th scope="col">Edit IoU / Bg Pres. ↑</th><th scope="col">Revisit LPIPS (S / G / D) ↓</th><th scope="col">Dynamic IoU / Activity (→1)</th><th scope="col">Cum. F1 / Node Acc ↑†</th><th scope="col">Full FVD ↓</th></tr>
+          <tr><th scope="row">PERSIST-S</th><td>0.003 / 0.323</td><td>0.014 / 0.738</td><td>0.656 / 0.652 / 0.650</td><td>0.115 / 4.03</td><td>0.137 / 0.196</td><td>897.5</td></tr>
+          <tr><th scope="row">PERSIST-XL</th><td>0.035 / 0.075</td><td>0.019 / 0.645</td><td>0.695 / 0.696 / 0.698</td><td>0.090 / 6.25</td><td>0.130 / 0.151</td><td>886.8</td></tr>
+          <tr class="ours"><th scope="row"><strong>VoxWM (Ours)</strong></th><td><strong>1.000 / 1.000</strong></td><td><strong>0.999 / 0.942</strong></td><td><strong>0.044 / 0.330 / 0.353</strong></td><td><strong>0.395 / 1.09</strong></td><td><strong>0.151 / 0.237</strong></td><td><strong>465.7</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">*Cross-domain zero-shot. Track A self-revisit p<sub>Holm</sub> = 0.0005. Track B primary endpoints p<sub>Holm</sub> ≤ 0.025, except †aggregate Cum. F1 and Node Accuracy (p<sub>Holm</sub> ≥ 0.37). Stochastic fire remains under-triggered. VoxWM evolves actively in 34/36 fluid and solidification episodes (94.4%). S / G / D denote static self-, static GT-, and dynamic GT-revisit LPIPS.</p>
+  </details>
+  <div class="funnel">
+    <p>The paper includes 95% confidence intervals and results for each task and module.</p>
+    <a class="btn primary" data-link="paper" target="_blank" rel="noopener">Read full paper PDF <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<section id="gallery" class="chapter">
+  <header class="intro reveal">
+    <span class="kicker">06 · MORE WORLDS</span>
+    <h2>From frozen bays to desert temples.</h2>
+  </header>
+  <div id="cinema" class="reveal" role="group" aria-label="World gallery">
+    <div class="world-screen">
+      <video muted playsinline loop preload="none" data-src="media/world_gate.mp4" aria-labelledby="cinema-title"></video>
+      <span class="world-count">01 / 10</span>
+      <button class="previous" aria-label="Previous world"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+      <button class="next" aria-label="Next world"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+    </div>
+    <p id="cinema-title" aria-live="polite">A red gate rises over a frozen bay.</p>
+    <div class="transport">
+      <button class="screen-play" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <input type="range" min="0" max="16" step="0.01" value="0" aria-label="World playback seconds">
+      <output>00:00 / 00:16</output>
+      <button class="fullscreen" aria-label="Enter fullscreen"><svg class="icon" aria-hidden="true"><use href="#i-full"/></svg></button>
+    </div>
+    <div class="filmstrip" role="group" aria-label="Choose a world">
+        <button data-film="world_gate" aria-label="A red gate rises over a frozen bay." aria-pressed="true"><img loading="lazy" src="media/world_gate.jpg" width="128" height="72" alt=""></button>
+        <button data-film="world_watch" aria-label="A stream winds past a forest watchtower." aria-pressed="false"><img loading="lazy" src="media/world_watch.jpg" width="128" height="72" alt=""></button>
+        <button data-film="world_temple" aria-label="Water pools beside a desert temple." aria-pressed="false"><img loading="lazy" src="media/world_temple.jpg" width="128" height="72" alt=""></button>
+        <button data-film="world_cliff" aria-label="Twin falls flank a mountain crossing." aria-pressed="false"><img loading="lazy" src="media/world_cliff.jpg" width="128" height="72" alt=""></button>
+        <button data-film="world_beacon" aria-label="A lighthouse marks the growing coastline." aria-pressed="false"><img loading="lazy" src="media/world_beacon.jpg" width="128" height="72" alt=""></button>
+        <button data-film="world_forge" aria-label="Lava spills through a ring of dark stone." aria-pressed="false"><img loading="lazy" src="media/world_forge.jpg" width="128" height="72" alt=""></button>
+        <button data-film="world_steps" aria-label="Water and lava spread by the colonnade." aria-pressed="false"><img loading="lazy" src="media/world_steps.jpg" width="128" height="72" alt=""></button>
+        <button data-film="world_arcade" aria-label="An aqueduct spans the meadow." aria-pressed="false"><img loading="lazy" src="media/world_arcade.jpg" width="128" height="72" alt=""></button>
+        <button data-film="world_quarry" aria-label="Lava flows into a freshly cut quarry." aria-pressed="false"><img loading="lazy" src="media/world_quarry.jpg" width="128" height="72" alt=""></button>
+        <button data-film="world_spire" aria-label="Three spires rise above a snowy slope." aria-pressed="false"><img loading="lazy" src="media/world_spire.jpg" width="128" height="72" alt=""></button>
+    </div>
+  </div>
+</section>
+
+<section id="bibtex" class="chapter">
+  <header class="intro reveal">
+    <span class="kicker">07 · LOOKING AHEAD</span>
+    <h2>Where decoupled world models go next.</h2>
+  </header>
+  <div class="outlook">
+    <article class="plate reveal"><img loading="lazy" width="320" height="144" alt="" src="media/outlook-flow.svg"><h4>Asynchronous &amp; Probabilistic Dynamics</h4><p>Let distant events trigger updates across chunks and model rare, stochastic dynamics such as fire ignition probabilistically.</p></article>
+    <article class="plate reveal"><img loading="lazy" width="320" height="144" alt="" src="media/outlook-terrain.svg"><h4>Beyond Block Worlds</h4><p>Upgrade the explicit 3D state from discrete blocks to meshes or 3D Gaussian Splatting (3DGS) for real-time, photorealistic, continuous, multi-agent worlds.</p></article>
+    <article class="plate reveal"><img loading="lazy" width="320" height="144" alt="" src="media/outlook-scaling.svg"><h4>Video ↔ Semantic Voxel Scaling</h4><p>Convert bidirectionally between real-world video and semantic voxels—lifting large-scale video into structured 3D state to unlock complex, realistic data scaling and real-world generalization.</p></article>
+  </div>
+  <article class="report plate" id="report">
+    <div>
+      <div class="report-head">
+        <span class="badge">Technical Report</span>
+        <a class="btn" data-link="email"><svg aria-hidden="true" class="icon"><use href="#i-email"/></svg>Email</a>
+      </div>
+      <h4>VoxWM: A Self-Evolving Voxel World Model</h4>
+      <p class="byline">Xingjian Tian, Zhehan Tan, Hongyi Chen, Guohuan Xie, Haoqin Zhang, Xinhao Huang · Tsinghua University</p>
+      <p>VoxWM stores an evolving world in one explicit Global Voxel Map. Three independent neural operators expand the map, update local physics, and render each view directly from the current state.</p>
+      <div class="actions">
+        <a class="btn primary" data-link="paper" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Paper</a>
+        <a class="btn" data-link="arxiv" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-arxiv"/></svg>arXiv</a>
+        <a class="btn" data-link="github" aria-disabled="true"><svg aria-hidden="true" class="icon"><use href="#i-code"/></svg>GitHub <small>· Soon</small></a>
+        <a class="btn" data-link="hf" aria-disabled="true"><svg aria-hidden="true" class="icon"><use href="#i-hf"/></svg>Models <small>· Soon</small></a>
+      </div>
+    </div>
+    <div class="citation">
+      <div><span>BibTeX</span> <button class="btn" id="copy" aria-live="polite"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg>Copy BibTeX</button></div>
+      <pre><code id="bib"></code></pre>
+    </div>
+  </article>
+</section>
+</main>
+<dialog id="lightbox" aria-label="Enlarged figure"><button aria-label="Close figure">×</button><img alt=""></dialog>
+</body>
+</html>

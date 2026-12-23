@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 144" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="top" x2="0.45" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eef5ff"/></linearGradient><linearGradient id="left" x2="0.45" y2="1"><stop stop-color="#f6faff"/><stop offset="1" stop-color="#dae8ff"/></linearGradient><linearGradient id="right" x2="0.45" y2="1"><stop stop-color="#d8e7ff"/><stop offset="1" stop-color="#a4c3fa"/></linearGradient><linearGradient id="bt" x2="0.45" y2="1"><stop stop-color="#81b0ff"/><stop offset="1" stop-color="#4b89fe"/></linearGradient><linearGradient id="bl" x2="0.45" y2="1"><stop stop-color="#518dff"/><stop offset="1" stop-color="#306bfa"/></linearGradient><linearGradient id="br" x2="0.45" y2="1"><stop stop-color="#285ff0"/><stop offset="1" stop-color="#1541c7"/></linearGradient><linearGradient id="shade" x2="0.45" y2="1"><stop stop-color="#f9fdff"/><stop offset="1" stop-color="#bed5ff"/></linearGradient><linearGradient id="ice" x2="0.45" y2="1"><stop stop-color="#accdff"/><stop offset="1" stop-color="#659bff"/></linearGradient><radialGradient id="f" gradientUnits="userSpaceOnUse" cx="160" cy="88" r="143" gradientTransform="translate(0 46.64) scale(1 .47)"><stop stop-color="#7295d9" stop-opacity=".76"/><stop offset=".67" stop-color="#86a7e4" stop-opacity=".42"/><stop offset="1" stop-color="#a1baf3" stop-opacity="0"/></radialGradient><radialGradient id="s"><stop stop-color="#527cc8" stop-opacity=".32"/><stop offset=".62" stop-color="#6496fc" stop-opacity=".18"/><stop offset="1" stop-color="#7c9ff8" stop-opacity="0"/></radialGradient><g id="a" stroke="#8baee4" stroke-width=".62"><path d="M-13 0 0 6V18L-13 12Z" fill="url(#left)"/><path d="M0 6 13 0V12L0 18Z" fill="url(#right)"/><path d="M-13 0 0 -6 13 0 0 6Z" fill="url(#top)"/></g><g id="w" stroke="#6ea1ff" stroke-width=".62"><path d="M-13 0 0 6V18L-13 12Z" fill="url(#bl)"/><path d="M0 6 13 0V12L0 18Z" fill="url(#br)"/><path d="M-13 0 0 -6 13 0 0 6Z" fill="url(#bt)"/></g><g id="i" stroke="#729fe3" stroke-width=".62"><path d="M-13 0 0 6V18L-13 12Z" fill="url(#shade)"/><path d="M0 6 13 0V12L0 18Z" fill="url(#ice)"/><path d="M-13 0 0 -6 13 0 0 6Z" fill="url(#left)"/></g></defs>
+<path d="M0 89.8l320 -147.7M0 101.8l320 -147.7M0 113.8l320 -147.7M0 125.8l320 -147.7M0 137.8l320 -147.7M0 149.8l320 -147.7M0 161.8l320 -147.7M0 173.8l320 -147.7M0 185.8l320 -147.7M0 197.8l320 -147.7M0 209.8l320 -147.7M0 221.8l320 -147.7M0 233.8l320 -147.7M0 -57.8l320 147.7M0 -45.8l320 147.7M0 -33.8l320 147.7M0 -21.8l320 147.7M0 -9.8l320 147.7M0 2.2l320 147.7M0 14.2l320 147.7M0 26.2l320 147.7M0 38.2l320 147.7M0 50.2l320 147.7M0 62.2l320 147.7M0 74.2l320 147.7M0 86.2l320 147.7" stroke="url(#f)" stroke-width=".65"/>
+<ellipse cx="160" cy="100" rx="112" ry="39" fill="url(#s)"/>
+<use xlink:href="#a" transform="translate(154 22)"/>
+<use xlink:href="#a" transform="translate(167 16)"/>
+<use xlink:href="#a" transform="translate(180 34)"/>
+<use xlink:href="#a" transform="translate(193 40)"/>
+<use xlink:href="#a" transform="translate(206 58)"/>
+<use xlink:href="#a" transform="translate(219 76)"/>
+<use xlink:href="#a" transform="translate(232 82)"/>
+<use xlink:href="#a" transform="translate(141 28)"/>
+<use xlink:href="#a" transform="translate(154 22)"/>
+<use xlink:href="#a" transform="translate(167 40)"/>
+<use xlink:href="#a" transform="translate(180 58)"/>
+<use xlink:href="#a" transform="translate(193 64)"/>
+<use xlink:href="#a" transform="translate(206 70)"/>
+<use xlink:href="#a" transform="translate(219 88)"/>
+<use xlink:href="#w" transform="translate(128 22)"/>
+<use xlink:href="#w" transform="translate(141 28)"/>
+<use xlink:href="#w" transform="translate(154 34)"/>
+<use xlink:href="#w" transform="translate(167 52)"/>
+<use xlink:href="#a" transform="translate(180 70)"/>
+<use xlink:href="#i" transform="translate(193 88)"/>
+<use xlink:href="#a" transform="translate(206 94)"/>
+<use xlink:href="#i" transform="translate(115 40)"/>
+<use xlink:href="#w" transform="translate(128 34)"/>
+<use xlink:href="#w" transform="translate(141 40)"/>
+<use xlink:href="#w" transform="translate(154 58)"/>
+<use xlink:href="#w" transform="translate(167 76)"/>
+<use xlink:href="#a" transform="translate(180 82)"/>
+<use xlink:href="#i" transform="translate(193 100)"/>
+<use xlink:href="#a" transform="translate(102 46)"/>
+<use xlink:href="#a" transform="translate(115 52)"/>
+<use xlink:href="#a" transform="translate(128 58)"/>
+<use xlink:href="#a" transform="translate(141 76)"/>
+<use xlink:href="#w" transform="translate(154 82)"/>
+<use xlink:href="#w" transform="translate(167 100)"/>
+<use xlink:href="#w" transform="translate(180 106)"/>
+<use xlink:href="#a" transform="translate(89 76)"/>
+<use xlink:href="#a" transform="translate(89 64)"/>
+<use xlink:href="#a" transform="translate(102 82)"/>
+<use xlink:href="#a" transform="translate(102 70)"/>
+<use xlink:href="#a" transform="translate(115 88)"/>
+<use xlink:href="#a" transform="translate(115 76)"/>
+<use xlink:href="#a" transform="translate(128 94)"/>
+<use xlink:href="#i" transform="translate(141 100)"/>
+<use xlink:href="#w" transform="translate(154 106)"/>
+<use xlink:href="#a" transform="translate(167 112)"/>
+<use xlink:href="#w" transform="translate(104 39) scale(0.32)"/>
+<use xlink:href="#w" transform="translate(112 30) scale(0.43)"/>
+<use xlink:href="#w" transform="translate(174 64) scale(0.31)"/>
+<use xlink:href="#w" transform="translate(181 56) scale(0.44)"/>
+<use xlink:href="#w" transform="translate(191 62) scale(0.23)"/></svg>

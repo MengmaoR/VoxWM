@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 144" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="top" x2="0.45" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eef5ff"/></linearGradient><linearGradient id="left" x2="0.45" y2="1"><stop stop-color="#f6faff"/><stop offset="1" stop-color="#dae8ff"/></linearGradient><linearGradient id="right" x2="0.45" y2="1"><stop stop-color="#d8e7ff"/><stop offset="1" stop-color="#a4c3fa"/></linearGradient><linearGradient id="bt" x2="0.45" y2="1"><stop stop-color="#81b0ff"/><stop offset="1" stop-color="#4b89fe"/></linearGradient><linearGradient id="bl" x2="0.45" y2="1"><stop stop-color="#518dff"/><stop offset="1" stop-color="#306bfa"/></linearGradient><linearGradient id="br" x2="0.45" y2="1"><stop stop-color="#285ff0"/><stop offset="1" stop-color="#1541c7"/></linearGradient><linearGradient id="shade" x2="0.45" y2="1"><stop stop-color="#f9fdff"/><stop offset="1" stop-color="#bed5ff"/></linearGradient><linearGradient id="ice" x2="0.45" y2="1"><stop stop-color="#accdff"/><stop offset="1" stop-color="#659bff"/></linearGradient><radialGradient id="f" gradientUnits="userSpaceOnUse" cx="160" cy="88" r="143" gradientTransform="translate(0 46.64) scale(1 .47)"><stop stop-color="#7295d9" stop-opacity=".76"/><stop offset=".67" stop-color="#86a7e4" stop-opacity=".42"/><stop offset="1" stop-color="#a1baf3" stop-opacity="0"/></radialGradient><radialGradient id="s"><stop stop-color="#527cc8" stop-opacity=".32"/><stop offset=".62" stop-color="#6496fc" stop-opacity=".18"/><stop offset="1" stop-color="#7c9ff8" stop-opacity="0"/></radialGradient><g id="a" stroke="#8baee4" stroke-width=".62"><path d="M-13 0 0 6V18L-13 12Z" fill="url(#left)"/><path d="M0 6 13 0V12L0 18Z" fill="url(#right)"/><path d="M-13 0 0 -6 13 0 0 6Z" fill="url(#top)"/></g><g id="w" stroke="#6ea1ff" stroke-width=".62"><path d="M-13 0 0 6V18L-13 12Z" fill="url(#bl)"/><path d="M0 6 13 0V12L0 18Z" fill="url(#br)"/><path d="M-13 0 0 -6 13 0 0 6Z" fill="url(#bt)"/></g><g id="i" stroke="#729fe3" stroke-width=".62"><path d="M-13 0 0 6V18L-13 12Z" fill="url(#shade)"/><path d="M0 6 13 0V12L0 18Z" fill="url(#ice)"/><path d="M-13 0 0 -6 13 0 0 6Z" fill="url(#left)"/></g>
+<g id="film">
+  <rect width="76" height="62" rx="3.8" fill="url(#top)" stroke="#568bdf" stroke-width=".95"/>
+  <rect x="3" y="3" width="70" height="56" rx="2" fill="url(#shade)"/>
+  <circle cx="58" cy="15" r="4.4" fill="url(#bt)"/>
+  <path d="M3 36 16 23 23 29 39 10 56 32 62 27 73 37V56H3Z" fill="url(#ice)"/>
+  <path d="m29 22 10-12 10 13-8-5-3 4-4-3Z" fill="#fff" opacity=".94"/>
+  <path d="M3 41 19 31 34 41 50 27 65 40 73 35V57Q73 59 71 59H5Q3 59 3 57Z" fill="url(#bl)"/>
+  <path d="M3 42 12 39 22 44 39 50 52 45 65 43 73 38V57Q73 59 71 59H5Q3 59 3 57Z" fill="url(#br)" opacity=".84"/>
+  <path d="M8 15V8H15M61 8H68V15" stroke="#4d81da" stroke-width="1.1"/>
+  <path d="M8 47V54H15M61 54H68V47" stroke="#fff" stroke-width="1.1"/>
+</g>
+<g id="grid-a"><use xlink:href="#a" transform="scale(.96)"/></g>
+<g id="grid-i"><use xlink:href="#i" transform="scale(.96)"/></g>
+<g id="grid-w"><use xlink:href="#w" transform="scale(.96)"/></g>
+</defs>
+<path d="M0 89.8l320 -147.7M0 101.8l320 -147.7M0 113.8l320 -147.7M0 125.8l320 -147.7M0 137.8l320 -147.7M0 149.8l320 -147.7M0 161.8l320 -147.7M0 173.8l320 -147.7M0 185.8l320 -147.7M0 197.8l320 -147.7M0 209.8l320 -147.7M0 221.8l320 -147.7M0 233.8l320 -147.7M0 -57.8l320 147.7M0 -45.8l320 147.7M0 -33.8l320 147.7M0 -21.8l320 147.7M0 -9.8l320 147.7M0 2.2l320 147.7M0 14.2l320 147.7M0 26.2l320 147.7M0 38.2l320 147.7M0 50.2l320 147.7M0 62.2l320 147.7M0 74.2l320 147.7M0 86.2l320 147.7" stroke="url(#f)" stroke-width=".65"/>
+<ellipse cx="91" cy="104" rx="71" ry="26" fill="url(#s)"/>
+<ellipse cx="231" cy="105" rx="76" ry="29" fill="url(#s)"/>
+
+<use xlink:href="#film" transform="matrix(1 -.4615 0 1 34 52)" opacity=".52"/>
+<use xlink:href="#film" transform="matrix(1 -.4615 0 1 46 58)" opacity=".78"/>
+<g transform="matrix(1 -.4615 0 1 58 64)">
+  <use xlink:href="#film"/>
+  <circle cx="38" cy="32" r="10" fill="#fff" opacity=".96" stroke="#accafb" stroke-width=".7"/>
+  <path d="M35.4 27.6 42.9 32 35.4 36.4Z" fill="#245ee8" stroke="#245ee8" stroke-width="1.1"/>
+</g>
+
+<g stroke="#3474ef" stroke-width="1.65">
+  <path d="M142 68Q157 58 173 66M173 80Q157 90 142 82" stroke-dasharray="3 3.3"/>
+  <path d="m169.5 60.2 4 6.1-7.1 1.4M146 88l-4.5-6.2 7.3-1.5"/>
+</g>
+<g transform="translate(232 71)">
+  <use xlink:href="#grid-a" x="39" y="18"/>
+  <use xlink:href="#grid-i" x="26" y="24"/>
+  <use xlink:href="#grid-i" x="13" y="30"/>
+  <use xlink:href="#grid-i" x="-39" y="18"/>
+  <use xlink:href="#grid-i" x="-26" y="24"/>
+  <use xlink:href="#grid-i" x="-13" y="30"/>
+  <use xlink:href="#grid-a" x="0" y="36"/>
+  <use xlink:href="#grid-a" x="39" y="6"/>
+  <use xlink:href="#grid-i" x="26" y="12"/>
+  <use xlink:href="#grid-w" x="13" y="18"/>
+  <use xlink:href="#grid-i" x="-39" y="6"/>
+  <use xlink:href="#grid-a" x="-26" y="12"/>
+  <use xlink:href="#grid-w" x="-13" y="18"/>
+  <use xlink:href="#grid-w" x="0" y="24"/>
+  <use xlink:href="#grid-a" x="26" y="-12"/>
+  <use xlink:href="#grid-a" x="39" y="-6"/>
+  <use xlink:href="#grid-w" x="26" y="0"/>
+  <use xlink:href="#grid-w" x="13" y="6"/>
+  <use xlink:href="#grid-a" x="-39" y="-6"/>
+  <use xlink:href="#grid-a" x="-26" y="0"/>
+  <use xlink:href="#grid-w" x="-13" y="6"/>
+  <use xlink:href="#grid-i" x="0" y="12"/>
+  <use xlink:href="#grid-a" x="0" y="-36"/>
+  <use xlink:href="#grid-a" x="13" y="-30"/>
+  <use xlink:href="#grid-i" x="39" y="-18"/>
+  <use xlink:href="#grid-i" x="-13" y="-30"/>
+  <use xlink:href="#grid-a" x="0" y="-24"/>
+  <use xlink:href="#grid-w" x="13" y="-18"/>
+  <use xlink:href="#grid-w" x="26" y="-12"/>
+  <use xlink:href="#grid-i" x="-26" y="-24"/>
+  <use xlink:href="#grid-w" x="-13" y="-18"/>
+  <use xlink:href="#grid-w" x="0" y="-12"/>
+  <use xlink:href="#grid-a" x="13" y="-6"/>
+  <use xlink:href="#grid-i" x="-39" y="-18"/>
+  <use xlink:href="#grid-w" x="-26" y="-12"/>
+  <use xlink:href="#grid-a" x="-13" y="-6"/>
+  <use xlink:href="#grid-a" x="0" y="0"/>
+  <path d="M13 -24V-38M39 -24V-38" stroke="#679af0" stroke-width=".8" stroke-dasharray="1.4 2.6"/>
+  <use xlink:href="#grid-w" x="26" y="-42"/>
+</g>
+</svg>

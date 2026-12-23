@@ -1,0 +1,525 @@
+#voxel-explorer {
+  --section-gap: clamp(86px,9vw,152px);
+  --scene-height: clamp(420px,62vh,580px);
+  --tabs-gap: clamp(12px,2.2vh,24px);
+  padding-top: var(--section-gap);
+  scroll-margin-top: calc(clamp(10px, 20vh - 120px, 86px) - var(--section-gap));
+}
+#voxel-explorer .intro { margin-bottom: var(--tabs-gap); }
+#voxel-explorer h2 { margin-top: 0; }
+#voxel-explorer #explorer:empty { min-height: calc(var(--scene-height) + var(--tabs-gap) + 48px); }
+#explorer {
+  --vox-blue: var(--accent-primary, #2563eb);
+  --vox-ink: var(--ink-primary, #1e1f2a);
+  --vox-radius: var(--radius-stage, 22px);
+  --vox-ease: cubic-bezier(.22, 1, .36, 1);
+  --vox-dock: 22px;
+  width: 100%;
+  max-width: 1320px;
+  min-width: 0;
+  margin-inline: auto;
+}
+#explorer [hidden] { display: none !important; }
+#explorer .vox-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  border-radius: var(--vox-radius);
+  color: var(--vox-ink);
+  background: #f5f6fa;
+  background-image:
+    radial-gradient(ellipse at 50% 44%, rgba(56, 89, 248, .055), transparent 55%),
+    radial-gradient(ellipse at 4% 84%, rgba(255, 191, 98, .055), transparent 45%);
+  box-shadow: var(--shadow-stage, 0 24px 64px -16px #0f172a29, 0 4px 16px -4px #0f172a0f);
+  font: 600 .82rem/1.25 var(--font-display);
+  height: var(--scene-height);
+}
+#explorer .vox-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(44 55 87 / 5%) .8px, transparent 1px) 0 0 / 13px 13px;
+}
+#explorer .vox-tabs {
+  margin: 0 auto var(--tabs-gap);
+  flex-wrap: nowrap;
+  background: #e9ebf3;
+}
+#explorer .vox-tabs button {
+  flex: none;
+  white-space: nowrap;
+  padding-inline: clamp(12px,1.2vw,22px);
+}
+#explorer .vox-tabs button[aria-pressed=true] { color: var(--vox-blue); }
+#explorer .vox-baselines {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  font-size: .79rem;
+  height: 33px;
+  color: #626d84;
+}
+#explorer .vox-baselines select {
+  appearance: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-weight: 650;
+  padding: 0 14px 0 8px;
+  field-sizing: content;
+  border-left: 1px solid #d5dae4;
+  color: #56637c;
+  letter-spacing: -.01em;
+}
+#explorer .vox-baselines::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(45deg);
+  right: 14px;
+  top: calc(50% - 4px);
+}
+#explorer .vox-baselines select:focus-visible { outline: 2px solid var(--vox-blue); }
+#explorer .vox-baselines:hover select { color: var(--vox-blue); }
+#explorer .vox-panes {
+  position: absolute;
+  inset: 70px 0 86px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#explorer canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+#explorer .vox-pane {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: radial-gradient(ellipse 47% 20% at 50% 76%, rgb(45 55 81 / 10%), transparent);
+}
+#explorer .vox-pane + .vox-pane {
+  border-left: 1px solid;
+  border-image: linear-gradient(transparent, #1e1f2a22 16%, #1e1f2a22 84%, transparent) 1;
+}
+#explorer .vox-screen {
+  min-height: 0;
+  position: relative;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#explorer .vox-screen:active { cursor: grabbing; }
+#explorer .vox-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(1.03);
+  mix-blend-mode: multiply;
+}
+#explorer .vox-glass {
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 78%);
+  background: var(--glass-light, rgb(255 255 255 / 78%));
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 1px 3px rgb(28 36 73 / 5%), 0 5px 16px -5px rgb(28 36 73 / 12%);
+}
+#explorer .vox-label {
+  z-index: 1;
+  justify-self: center;
+  align-self: start;
+  padding: 7px 16px;
+  height: 33px;
+  font-size: .84rem;
+  letter-spacing: -.012em;
+}
+#explorer .vox-pane:nth-of-type(2) .vox-label {
+  color: white;
+  background: linear-gradient(125deg, var(--vox-blue), #3556ef);
+  border-color: rgb(255 255 255 / 22%);
+  box-shadow: 0 0 0 3px #2863f114, 0 4px 19px -3px #2563eb5e;
+}
+#explorer .vox-header {
+  position: absolute;
+  inset: 18px 20px auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+#explorer .vox-header > * { pointer-events: auto; }
+#explorer .vox-telemetry, #explorer .vox-actions, #explorer .vox-frame button,
+#explorer .vox-controls, #explorer .vox-controls > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+#explorer .vox-telemetry {
+  font: 500 .745rem/1.2 var(--font-mono);
+  color: #39405a;
+  letter-spacing: .018em;
+  padding: 11px 16px;
+  gap: 10px;
+}
+#explorer .vox-telemetry i {
+  width: 7px;
+  height: 7px;
+  background: var(--vox-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #2563eb14;
+}
+#explorer .vox-telemetry:has(.vox-loading:not([hidden])) .vox-status { display: none; }
+#explorer .vox-loading b { font-weight: 500; color: var(--vox-blue); }
+#explorer .vox-busy .vox-telemetry i { animation: vox-pulse .65s ease-in-out alternate infinite; }
+#explorer .vox-busy canvas { opacity: 0; }
+#explorer .vox-busy .vox-controls { opacity: .5; pointer-events: none; }
+#explorer .vox-frame button {
+  font: inherit;
+  letter-spacing: -.012em;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: 9999px;
+  padding: 9px 13px;
+  white-space: nowrap;
+  transition: background-color .18s, color .18s, box-shadow .18s, transform .25s var(--vox-ease);
+}
+#explorer .vox-frame button:active { transform: scale(.95); }
+#explorer .vox-frame button:focus-visible, #explorer .vox-frame input:focus-visible {
+  outline: 3px solid #06b6d4;
+  outline-offset: 2px;
+}
+#explorer .vox-actions { gap: 1px; padding: 3px; }
+#explorer .vox-actions button:hover, #explorer .vox-actions button[aria-expanded=true] {
+  color: var(--vox-blue);
+  background: rgb(37 99 235 / 9%);
+}
+#explorer #vox-instructions {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(270px, 100%);
+  border-radius: 18px;
+  padding: 12px 17px;
+  animation: vox-in .24s var(--vox-ease);
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 14px 40px -9px #141d3d30, inset 0 1px 0 white;
+}
+#explorer #vox-instructions div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 7px;
+}
+#explorer #vox-instructions strong {
+  color: var(--vox-blue);
+  font-size: .76rem;
+}
+#explorer #vox-instructions small {
+  display: block;
+  font: 400 .75rem/1.55 var(--font-sans);
+  color: var(--ink-secondary);
+  margin-top: 5px;
+  padding-block: 9px 2px;
+  border-top: 1px solid var(--border-light);
+}
+@media (pointer: fine) {
+  #explorer #vox-instructions .vox-touch { display: none; }
+}
+#explorer .vox-controls, #explorer .vox-frame .vox-launch {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+#explorer .vox-controls, #explorer .vox-frame .vox-launch {
+  bottom: var(--vox-dock);
+  padding: 7px;
+  gap: 15px;
+  color: var(--ink-inverse);
+  background: var(--glass-dark, rgb(12 15 24 / 72%));
+  border: 1px solid var(--border-glass-dark, rgb(255 255 255 / 16%));
+  box-shadow: 0 12px 28px -9px rgb(15 23 42 / 38%), inset 0 1px 0 rgb(255 255 255 / 12%);
+}
+#explorer .vox-controls .vox-time { gap: 13px; }
+#explorer .vox-controls .vox-slice { padding-inline: 14px; position: relative; gap: 12px; }
+#explorer .vox-controls .vox-slice::before,
+#explorer .vox-controls .vox-slice::after {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 1px;
+  background: rgb(255 255 255 / 20%);
+}
+#explorer .vox-controls .vox-slice::before { left: 0; }
+#explorer .vox-controls .vox-slice::after { right: 0; }
+#explorer .vox-time[hidden] + .vox-slice::before { display: none; }
+#explorer .vox-controls button:hover { background: rgb(255 255 255 / 14%); }
+#explorer .vox-controls button[aria-pressed=true] { background: #fff; color: var(--vox-blue); }
+#explorer .vox-controls .vox-play {
+  border-radius: 50%;
+  background: white;
+  color: var(--vox-ink);
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+#explorer .vox-controls .vox-play:hover { color: var(--vox-blue); }
+#explorer .vox-options { gap: 4px; }
+#explorer .vox-controls input[type=range] {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  margin: 0;
+  height: 32px;
+  width: clamp(125px, 18vw, 254px);
+  --ratio: 100%;
+  background: linear-gradient(90deg, #82baff, #9d9aff var(--ratio), #ffffff47 var(--ratio)) center / 100% 4px no-repeat;
+}
+#explorer .vox-controls input[name=slice] { width: clamp(72px, 8vw, 105px); }
+#explorer .vox-controls input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: white;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 1px 4px #0d153940;
+}
+#explorer .vox-controls input::-moz-range-thumb {
+  background: white;
+  border-radius: 50%;
+  border: none;
+  width: 14px;
+  height: 14px;
+}
+#explorer .vox-frame .vox-launch {
+  padding: 13px 21px;
+  gap: 8px;
+  font-size: .87rem;
+}
+#explorer .vox-frame .vox-launch:hover { background: var(--vox-blue); }
+#explorer .vox-frame .vox-launch:active { transform: translateX(-50%) scale(.98); }
+#explorer .vox-preview :is(.vox-controls,.vox-reset,.vox-help,canvas) { display: none; }
+#explorer .vox-preview .vox-screen { cursor: default; }
+#explorer .vox-preview:not(:has(.vox-launch:not([hidden]))) .vox-panes { bottom: 15px; }
+#explorer .vox-preview .vox-telemetry i { background: #8893a6; box-shadow: 0 0 0 4px #8893a61a; }
+
+html.vox-maximized { overflow: hidden; }
+html.vox-maximized #explorer { position: relative; z-index: 999; }
+#explorer .vox-frame:is(.vox-expanded,:fullscreen) {
+  position: fixed;
+  z-index: 999;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  border: none;
+  --vox-dock: max(22px, env(safe-area-inset-bottom));
+}
+#explorer .vox-frame:is(.vox-expanded,:fullscreen) .vox-screen { touch-action: none !important; }
+
+@keyframes vox-pulse { from { opacity: .55; } to { opacity: 1; } }
+@keyframes vox-in { from { opacity: 0; translate: 0 -4px; } to { opacity: 1; translate: 0 0; } }
+
+@media (max-width: 960px) {
+  #explorer .vox-controls { gap: 7px; }
+  #explorer .vox-controls button { padding-inline: 10px; }
+  #explorer .vox-controls .vox-slice { padding-inline: 11px; gap: 9px; }
+
+}
+@media (max-width: 767px) {
+  #explorer .vox-frame { --vox-dock: 12px; }
+  #explorer .vox-header { inset: 10px 9px auto; }
+  #explorer .vox-actions { gap: 0; }
+  #explorer .vox-actions button { padding: 8px; }
+  #explorer .vox-actions span { display: none; }
+  #explorer .vox-telemetry { padding: 11px; gap: 8px; font-size: clamp(.57rem, 2.55vw, .7rem); }
+  #explorer .vox-panes {
+    inset: 56px 0 104px;
+    grid-template-columns: auto;
+    grid-template-rows: repeat(3, minmax(0,1fr));
+    gap: 4px;
+  }
+  #explorer .vox-preview .vox-panes { bottom: 68px; }
+  #explorer .vox-pane + .vox-pane {
+    border-left: 0;
+    border-top: 1px solid;
+    border-image: linear-gradient(90deg, transparent, #1e1f2a22 16%, #1e1f2a22 84%, transparent) 1;
+  }
+  #explorer .vox-label { padding: 4px 11px; font-size: .7rem; height: 24px; }
+  #explorer .vox-baselines { height: 24px; font-size: .68rem; }
+  #explorer .vox-frame .vox-controls {
+    flex-wrap: wrap;
+    width: min(365px, calc(100% - 18px));
+    gap: 3px 7px;
+    border-radius: 25px;
+    font-size: .76rem;
+  }
+  #explorer .vox-controls .vox-time { flex: 1; gap: 9px; }
+  #explorer .vox-controls .vox-play { width: 33px; height: 33px; }
+  #explorer .vox-controls input[type=range] { width: 56px; flex: 1; }
+  #explorer .vox-controls .vox-slice { flex: 1; gap: 9px; padding-inline: 9px; }
+  #explorer .vox-controls .vox-slice::after { display: none; }
+  #explorer .vox-controls .vox-options { width: 100%; }
+  #explorer .vox-controls .vox-options button { flex: auto; padding-inline: 6px; }
+
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #explorer .vox-expanded { --vox-dock: 6px !important; }
+  #explorer .vox-expanded .vox-header { inset: 6px 12px auto; }
+  #explorer .vox-expanded .vox-panes {
+    inset: 50px 0 56px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+  }
+  #explorer .vox-expanded .vox-pane + .vox-pane { border: 0; }
+  #explorer .vox-expanded .vox-controls { transform: translateX(-50%) scale(.88); }
+  #explorer .vox-expanded .vox-controls:has(.vox-options) {
+    flex-wrap: nowrap;
+    width: min(101%, 720px);
+    border-radius: 9999px;
+    font-size: .74rem;
+  }
+  #explorer .vox-expanded .vox-options { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #explorer .vox-frame *, #explorer .vox-frame *::before { animation: none !important; transition: none !important; }
+}
+/* The long survey and the linked comparisons share a camera and a HUD. */
+#explorer .vox-worlds {
+  z-index: 2; padding: 3px;
+  box-shadow: 0 2px 9px -5px #20335222; font-size: .76rem;
+}
+#explorer .vox-frame .segmented button[aria-pressed=true] { color: var(--vox-ink) }
+#explorer .vox-worlds {
+  background: rgb(215 230 255 / 15%); border: 1px solid #ffffff30;
+  position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+#explorer .vox-worlds button { min-height: 32px; padding: 6px 15px; color: #e3ebff }
+#explorer .vox-worlds button:hover { background-color: #ffffff20 }
+#explorer .vox-solo, #explorer .vox-sites, #explorer .vox-world .vox-pane { display: none }
+#explorer .vox-frame.vox-world {
+  background: radial-gradient(ellipse at 50% 52%,#284d69 0%,#152e47 45%,#0d1b2a 87%);
+  border: none;
+}
+#explorer .vox-world::before {
+  background: radial-gradient(circle, #f6fcff40 .7px, transparent 1px) 0 0/18px 18px;
+  mask-image: radial-gradient(ellipse at 50% 50%,#000,transparent 85%);
+}
+#explorer .vox-frame.vox-world .vox-panes { display: block; inset: 54px 0 66px }
+#explorer .vox-world .vox-solo { display: block; position: absolute; inset: 0; cursor: grab }
+#explorer .vox-solo img { width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none }
+#explorer .vox-solo:active { cursor: grabbing }
+#explorer .vox-world.vox-preview .vox-solo { cursor: default }
+#explorer .vox-world :is(.vox-actions,.vox-telemetry) {
+  background: #ffffff16; border-color: #ffffff29; color: #f4f9ff;
+  box-shadow: inset 0 1px #ffffff08,0 4px 16px -8px #07141e40;
+}
+#explorer .vox-world .vox-telemetry i { background: #6ab8ff; box-shadow: 0 0 0 4px #549efe25 }
+#explorer .vox-world .vox-actions button:hover,#explorer .vox-world .vox-actions button[aria-expanded=true] { background: #ffffff28; color: white }
+#explorer .vox-world .vox-loading b { color: #91c9ff }
+#explorer .vox-world .vox-launch { background: white; color: #162842 }
+#explorer .vox-world .vox-controls { background: #091625b5 }
+#explorer .vox-controls .vox-speed { min-width: 45px; padding: 8px 7px; font: 500 .72rem var(--font-mono); background: #ffffff1c }
+#explorer .vox-dual .vox-pane { grid-template-rows: auto minmax(0,1fr) auto; padding: 10px 0 22px }
+#explorer .vox-dual .vox-sites { display: flex; justify-content: space-around; font: 500 .72rem/1.3 var(--font-mono); color: #606e85 }
+#explorer .vox-screen.outside::after {
+  content: "Outside local window"; position: absolute; inset: 0; margin: auto; height: fit-content; width: fit-content;
+  color: #5e6b84; background: #f9fbffbd; padding: 8px 12px; border-radius: 30px; font-size: .76rem;
+}
+#explorer .vox-pane:has(.outside) .vox-sites { visibility: hidden }
+@media(max-width:1240px) {
+  #explorer .vox-world .vox-actions span { display: none }
+  #explorer .vox-worlds button { padding-inline: 10px }
+}
+@media(max-width:980px) {
+  #explorer .vox-controls { gap: 5px }
+  #explorer .vox-controls input[name=step] { width: 14vw }
+  #explorer .vox-controls .vox-time { gap: 6px }
+  #explorer .vox-controls button { padding-inline: 7px }
+}
+@media(max-width:860px) {
+  #explorer .vox-worlds button { font-size: .71rem; padding-inline: 7px }
+  #explorer .vox-world .vox-telemetry { font-size: .66rem; padding-inline: 11px }
+  #explorer .vox-dual .vox-sites { font-size: .62rem }
+}
+@media(max-width:767px) {
+  #explorer .vox-frame.vox-world .vox-panes { inset: 98px 0 95px }
+  #explorer .vox-worlds { width: fit-content; max-width: calc(100% - 12px); top: 62px }
+  #explorer .vox-worlds button { font-size: clamp(.6rem,2.8vw,.75rem); padding-inline: 7px }
+  #explorer .vox-controls .vox-speed { min-width: 34px; padding-inline: 4px; font-size: .64rem }
+  #explorer .vox-controls .vox-slice { gap: 6px; padding-inline: 7px; flex: .84 }
+  #explorer .vox-controls input[name=step] { width: 38px }
+  #explorer .vox-controls input[name=slice] { width: 32px }
+  #explorer .vox-dual .vox-pane { padding: 0 0 3px }
+  #explorer .vox-dual .vox-sites { justify-content: space-evenly; font-size: .56rem }
+}
+@media(max-height:540px) and (orientation:landscape) {
+  #explorer .vox-expanded .vox-worlds { top: 8px }
+  #explorer .vox-expanded .vox-worlds button { padding-inline: 6px; font-size: .63rem }
+}
+
+@media(max-height:540px) and (orientation:landscape) { #explorer .vox-frame.vox-world .vox-panes { inset: 40px 0 50px } }
+
+@media (max-width: 860px) {
+  #explorer .vox-tabs { gap: 1px; padding: 4px; }
+  #explorer .vox-tabs button { font-size: .77rem; padding-inline: 1.35vw; }
+}
+@media (max-width: 680px) {
+  #voxel-explorer { --scene-height: clamp(420px,62svh,580px); }
+  #explorer .vox-tabs {
+    padding: 3px;
+    width: calc(100% + 16px);
+    max-width: none;
+    margin-inline: -8px;
+    gap: 0;
+  }
+  #explorer .vox-tabs button {
+    flex: 1 0 auto;
+    min-height: 35px;
+    font: 600 clamp(.51rem,2.55vw,.8rem)/1.2 var(--font-sans);
+    letter-spacing: -.035em;
+    padding: 6px .52vw;
+  }
+}
+@media (max-width: 370px) {
+  #explorer .vox-worlds button { font-size: .59rem; padding-inline: 5px; }
+}
+@media (max-height: 650px) {
+  #voxel-explorer { --tabs-gap: 8px; }
+  #voxel-explorer h2 { font-size: clamp(1.9rem,5vh,2.5rem); }
+  #explorer .vox-tabs button { min-height: 32px; padding-block: 5px; }
+}
+@media (max-height: 580px) {
+  #voxel-explorer { scroll-margin-top: calc(3px - var(--section-gap)); --tabs-gap: 5px; }
+  #voxel-explorer h2 { font-size: 1.75rem; }
+}
