@@ -175,8 +175,6 @@ video { width: 100%; cursor: pointer }
   #top::before { background: linear-gradient(#08132455,transparent 16%,#07122255 24%,#071222cc 38% 64%,transparent 84%,#07122255) }
 }
 .hero-text { width: 100%; min-width: 0; text-shadow: 0 2px 18px #03081266 }
-.eyebrow { display: inline-block; font: 500 .73rem/1.25 var(--font-sans); letter-spacing: .065em; padding: 9px 15px }
-.eyebrow [data-arxiv] { letter-spacing: .01em }
 .live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; vertical-align: 1px; margin-right: 10px; background: #5093ff; animation: breathe 2.6s ease-out infinite }
 @keyframes breathe { 0%,100% {box-shadow:0 0 0 3px #2563eb42} 70% {box-shadow:0 0 0 8px #2563eb00} }
 h1 { font: 600 clamp(3.6rem,8.5vw,6.4rem)/.99 var(--font-pixel); letter-spacing: -.055em; margin: 20px 0 10px; text-shadow: 0 0 36px #c0dcff33,0 3px 18px #090c1422 }
@@ -599,7 +597,6 @@ th[scope=rowgroup] { position: static; font-size: .95rem; padding: 22px 10px 14p
   .brand img { width: 20px; height: auto }
   .navbar { gap: 8px }
   .navbar .paper { font-size: .77rem; min-height: 34px; padding: 0 13px }
-  .eyebrow { font-size: .65rem; letter-spacing: .045em; padding: 8px 12px }
   #top { padding: 75px 14px 39px }
   h1 { font-size: clamp(3.6rem,16vw,4.5rem); margin-block: 13px 7px }
   .subtitle { font-size: clamp(1.04rem,5.15vw,1.5rem) }
@@ -639,7 +636,6 @@ th[scope=rowgroup] { position: static; font-size: .95rem; padding: 22px 10px 14p
 @media (max-width: 365px), (max-height: 730px) and (max-width: 580px) {
   #top { padding-top: 66px; padding-bottom: 30px }
   h1 { margin-top: 10px; font-size: 3.5rem }
-  .eyebrow { font-size: .62rem }
   .authors { margin-top: 14px; font-size: .73rem }
   .report .actions { column-gap: 8px }
   .report .actions .primary { padding-inline: 9px }
@@ -654,7 +650,6 @@ th[scope=rowgroup] { position: static; font-size: .95rem; padding: 22px 10px 14p
 @media (max-height: 520px) and (orientation: landscape) {
   #top { padding: 64px 10px 12px }
   .mosaic { inset-block: 54px 16px }
-  .eyebrow { font-size: .65rem; padding: 6px 12px }
   h1 { font-size: clamp(2.5rem,14svh,4rem); margin: 9px 0 6px }
   .subtitle { font-size: 1.22rem }
   .authors { margin-top: 12px; font-size: .825rem; line-height: 1.55 }

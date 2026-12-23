@@ -36,7 +36,6 @@ export function configure() {
       link.title = key === "paper" ? "Open paper PDF" : names[key]
     }
   }
-  document.querySelector("[data-arxiv]").textContent = "arXiv:" + config.arxivId
 
   // Match the entry exported by arXiv. The copy button reads this block as plain text.
   const bib = document.querySelector("#bib")
