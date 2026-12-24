@@ -51,6 +51,8 @@ Interactive world models struggle to combine **unbounded spatial persistence**, 
 
 ## Visual Highlights
 
+https://github.com/user-attachments/assets/aa0a8466-c86e-42de-b83c-e4c60cfb1827
+
 <table>
   <tr>
     <td width="50%" align="center">
@@ -73,8 +75,6 @@ Interactive world models struggle to combine **unbounded spatial persistence**, 
     </td>
   </tr>
 </table>
-
-https://github.com/user-attachments/assets/aa0a8466-c86e-42de-b83c-e4c60cfb1827
 
 ---
 
