@@ -74,7 +74,7 @@ Interactive world models struggle to combine **unbounded spatial persistence**, 
   </tr>
 </table>
 
-<!-- Optional: drag launch_kit/02_x_launch_film_github_9mb.mp4 into GitHub's README editor below to embed the native full launch film player -->
+https://github.com/user-attachments/assets/aa0a8466-c86e-42de-b83c-e4c60cfb1827
 
 ---
 
