@@ -1,8 +1,8 @@
 window.VOXWM_CONFIG = {
   arxivId: "2612.37697",
   get pdfUrl() { return "https://arxiv.org/pdf/" + this.arxivId },
-  githubUrl: "",
-  huggingFaceUrl: "",
+  githubUrl: "https://github.com/MengmaoR/VoxWM",
+  huggingFaceUrl: "https://huggingface.co/papers/2612.37697",
   contactEmail: "tianxingjian0520@gmail.com",
   paperYear: "2026"
 }
